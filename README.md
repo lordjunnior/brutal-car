@@ -34,9 +34,13 @@
 
 ## Como jogar
 
+[Entre na pista pelo navegador](https://lordjunnior.github.io/brutal-car/jogar/). No celular, vire a tela para a horizontal. O botão AUTO mantém a aceleração e libera o polegar para atirar. Com dois mísseis, toque em Afterburner ou pressione W ou seta para cima três vezes em meio segundo para ganhar dois segundos de impulso.
+
+A sucata e as melhorias ficam salvas neste navegador. Limpar os dados do site ou encerrar uma sessão privada pode apagar o progresso.
+
 Baixe o executável de 174 MB e abra no Windows x64 com suporte a Vulkan. O jogo funciona offline, com um jogador e cinco rivais controlados pelo computador.
 
-Na página, aperte Play na Rádio Brutal e escolha uma das 22 faixas. No jogo, **T** abre a rádio, **M** avança na corrida e **V** alterna o som. Escolha entre o modo dinâmico e travar uma faixa. Use **Tab** no treino para trocar de carro.
+Na página, aperte Play na Rádio Brutal e escolha entre 19 trilhas e 14 temas dos seis pilotos. No jogo, **T** abre a rádio, **M** avança na corrida e **V** alterna o som. Escolha entre o modo dinâmico e travar uma faixa. Use **Tab** no treino para trocar de carro.
 
 - **WASD ou setas** para dirigir, **C** para derrapar e **F** para turbo.
 - **Espaço** para atirar e **Z** para usar a arma da caixa.

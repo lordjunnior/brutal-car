@@ -5,6 +5,10 @@ const message = document.querySelector('#status')
 const start = document.querySelector('#start')
 const full = document.querySelector('#full')
 const splash = document.querySelector('#splash')
+const portrait=matchMedia('(pointer:coarse) and (orientation:portrait)')
+portrait.addEventListener('change',()=>{
+  if(portrait.matches && splash.hidden)window.dispatchEvent(new Event('blur'))
+})
 const saveKey = 'brutal-car:1:'
 window.brutalSave = {
   read(key) {
@@ -19,9 +23,42 @@ window.brutalSave = {
     } catch { return false }
   }
 }
+// One media clock for the soundtrack, independent of the WebAssembly frame rate.
+const deck = new Audio()
+deck.volume = 0.4
+let suspended = false
+let desired = false
+function resumeDeck(){
+  if(!desired || suspended || document.hidden)return
+  deck.play().catch(err=>{
+    if(err.name==='NotAllowedError')document.addEventListener('pointerdown',resumeDeck,{once:true})
+    else if(err.name!=='AbortError')console.error('Rádio Brutal',err.name)
+  })
+}
+window.brutalMusic = {
+  finished:false,
+  select(file){
+    this.finished=false
+    deck.pause()
+    deck.src='../radio/'+encodeURIComponent(file)
+    deck.load()
+    desired=true
+    resumeDeck()
+  },
+  pause(value){suspended=value; if(value)deck.pause();else resumeDeck()},
+  mute(value){deck.muted=value},
+  duck(value){deck.volume=value?0.4*Math.pow(10,-8/20):0.4}
+}
+deck.onended=()=>{
+  if(!deck.ended)return
+  desired=false
+  window.brutalMusic.finished=true
+}
+document.addEventListener('visibilitychange',()=>document.hidden?deck.pause():resumeDeck())
+addEventListener('pagehide',()=>deck.pause())
 const loaded = new Map()
 async function loadBrutal(file) {
-  const response = await fetch(file + '.bin?v=grid6')
+  const response = await fetch(file + '.bin?v=touch1')
   if (!response.ok) throw Error('Download indisponível: ' + file)
   const total = Number(response.headers.get('content-length'))
   let count = 0
@@ -38,14 +75,14 @@ async function loadBrutal(file) {
   return new Response(body, {headers:{'Content-Type':file.endsWith('wasm')?'application/wasm':'application/octet-stream'}})
 }
 function fit() {
-  const scale = Math.min(devicePixelRatio,1920/canvas.clientWidth,1080/canvas.clientHeight)
+  const scale = Math.min(devicePixelRatio,(navigator.maxTouchPoints?1440:1920)/canvas.clientWidth,1080/canvas.clientHeight)
   canvas.width = Math.round(canvas.clientWidth*scale)
   canvas.height = Math.round(canvas.clientHeight*scale)
 }
 new ResizeObserver(fit).observe(canvas)
 full.onclick = async () => {
   try { await document.documentElement.requestFullscreen() }
-  catch { full.textContent = 'Use F11' }
+  catch { full.textContent = navigator.maxTouchPoints?'Tela cheia indisponível':'Use F11' }
   if (splash.hidden) canvas.focus()
 }
 function fail(error) {
@@ -70,6 +107,9 @@ async function prepare() {
   start.focus()
   start.onclick = async () => {
     start.disabled = true
+    if(navigator.maxTouchPoints && document.fullscreenEnabled && !document.fullscreenElement){
+      document.documentElement.requestFullscreen().catch(()=>{})
+    }
     canvas.focus()
     try {
       await engine.start({args:['--main-pack','brutal.pck']})

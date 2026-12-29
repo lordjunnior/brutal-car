@@ -8,48 +8,84 @@ const drivers = [
 ]
 const el = id => document.getElementById(id)
 const metal=el('metal'), song=el('song'), listen=el('listen')
-for(const [key,label,versions] of [
-  ['menu_garage','Oficina',4],['race_action','Pista & Combate',3],
-  ['final_lap','Fúria Metal',4],['victory','Vitória',4],['defeat','Derrota',4],
-  ['bonus_ze_do_gas','Zé do Gás',2],['bonus_carmela','Velha Carcomida',2]
-]){
-  for(let v=key==='bonus_carmela'?2:1;v<=versions;v++){
-    song.add(new Option(label+' / 0'+v,'radio/'+key+'_v'+v+'.mp3'))
+const collection=el('collection')
+const albums=[
+  ['Oficina', 'menu_garage',4],['Pista e combate','race_action',3],
+  ['Fúria Metal','final_lap',4],['Vitória','victory',4],['Derrota','defeat',4],
+  ...['tiao','carmela','kaboom','severino','ze_do_gas','reigota'].map((id,i)=>[drivers[i][0],'bonus_'+id,i===0?4:2])
+]
+const tracks=[]
+for(const [i,[name,key,count]] of albums.entries()){
+  if(i===0 || i===5){
+    const group=document.createElement('optgroup')
+    group.label=i?'Pilotos':'Trilha do jogo'
+    collection.append(group)
   }
+  collection.lastChild.append(new Option(name,i))
+  for(let v=1;v<=count;v++)tracks.push({album:i,title:(i>=5?drivers[i-5][3]:name)+' / 0'+v,path:'radio/'+key+'_v'+v+'.mp3'})
 }
+function showAlbum(index){
+  collection.value=tracks[index].album
+  song.replaceChildren()
+  tracks.forEach((t,n)=>{
+    if(t.album===tracks[index].album)song.add(new Option(t.title,n))
+  })
+  song.value=index
+}
+showAlbum(0)
+let pending=0
 function updatePlayer(){
-  const active=!metal.paused
+  const active=!!pending || !metal.paused
   el('station').classList.toggle('playing',active)
   listen.textContent=active?'Ⅱ':'▶'
   listen.title=active?'Pausar música':'Tocar música'
   listen.setAttribute('aria-label',listen.title)
 }
-async function playSong(){
+function stopRadio(){
+  clearTimeout(pending)
+  pending=0
+  metal.pause()
+  updatePlayer()
+}
+function playSong(){
+  pending=0
   el('radioError').textContent=''
-  if(metal.getAttribute('src')!==song.value)metal.src=song.value
-  try{await metal.play()}
-  catch(error){
-    if(error.name!=='AbortError')el('radioError').textContent='Não foi possível tocar. Tente outra faixa.'
-    updatePlayer()
+  const path=tracks[song.value].path
+  if(metal.getAttribute('src')!==path){
+    metal.src=path
+    metal.load()
   }
+  metal.play().catch(error=>{
+    if(error.name!=='AbortError' && metal.getAttribute('src')===path)
+      el('radioError').textContent='Não foi possível tocar. Tente outra faixa.'
+    updatePlayer()
+  })
 }
-function skip(step){
-  song.selectedIndex=(song.selectedIndex+step+song.length)%song.length
-  playSong()
+function choose(index){
+  stopRadio()
+  showAlbum(index)
+  el('clock').value='00:00'
+  pending=setTimeout(playSong,140)
+  updatePlayer()
 }
+function skip(step){choose((Number(song.value)+step+tracks.length)%tracks.length)}
 metal.onplay=metal.onpause=updatePlayer
-metal.onended=()=>skip(1)
+metal.onended=()=>{if(!pending && metal.ended)skip(1)}
 metal.ontimeupdate=()=>{
+  if(pending)return
   const s=Math.floor(metal.currentTime)
   el('clock').value=[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')
 }
-listen.onclick=()=>metal.paused?playSong():metal.pause()
-song.onchange=playSong
+listen.onclick=()=>metal.paused&&!pending?playSong():stopRadio()
+collection.onchange=()=>choose(tracks.findIndex(t=>t.album===Number(collection.value)))
+song.onchange=()=>choose(Number(song.value))
 el('next').onclick=()=>skip(1)
 el('prev').onclick=()=>skip(-1)
 el('volume').oninput=()=>{metal.volume=el('volume').value/100}
 el('volume').oninput()
-addEventListener('pagehide',()=>metal.pause())
+addEventListener('pagehide',stopRadio)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRadio()})
+document.querySelectorAll('a[href="jogar/"]').forEach(link=>link.addEventListener('click',stopRadio))
 drivers.forEach(([name,car,stats,power,effect],i) => {
   const button = document.createElement('button')
   button.className='pilot'
