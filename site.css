@@ -225,3 +225,24 @@ body{font-size:16px}
  #station #song{grid-column:4/6}
  .showroom :is(section[id],#inicio){scroll-margin-top:94px}
 }
+
+.actions .cta.android{background:#58edda;box-shadow:0 .16em #18756c;border-left-color:#d6fff4}
+.actions .cta.android:is(:hover,:focus-visible){background:white}
+@media(min-width:761px){
+ .hero>div{width:55%}
+ .hero .actions{gap:1vw}
+ .hero .actions .cta{font-size:min(1.45vw,27px)}
+ .hero p{max-width:61%}
+ .hero small{font-size:clamp(10px,.94vw,16px);margin-top:1.3em}
+}
+@media(max-width:760px){
+ .actions{display:grid;grid-template-columns:100%;gap:14px}
+ .actions .cta{font-size:21px;min-height:52px}
+}
+@media(pointer:coarse) and (hover:none){.actions .android{order:-2}}
+
+@media(min-width:761px) and (max-width:1100px){
+ .hero .actions .cta{font-size:clamp(13px,1.55vw,17px);padding-inline:.5em;min-height:44px}
+ .hero small{display:table;background:#120c22df;padding:5px 8px}
+ #baixar .actions .cta{min-height:44px}
+}
