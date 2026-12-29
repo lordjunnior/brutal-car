@@ -4,7 +4,7 @@
 
 **Três voltas, seis pilotos, um vencedor.** Chegue primeiro ou tire todos os rivais da pista.
 
-[**Baixar para Windows x64**](https://github.com/lordjunnior/brutal-car/releases/download/v1.3.0/BRUTAL-CAR-Windows.exe) · [**Baixar para Android (APK de teste, 117 MB)**](https://github.com/lordjunnior/brutal-car/releases/download/v1.3.0/BRUTAL-CAR-Android.apk) · [**Visitar a página do jogo**](https://lordjunnior.github.io/brutal-car/)
+[**Baixar para Windows x64**](https://github.com/lordjunnior/brutal-car/releases/download/v1.3.0/BRUTAL-CAR-Windows.exe) · [**Baixar para Android 1.3.1 (APK de teste, 117 MB)**](https://github.com/lordjunnior/brutal-car/releases/download/v1.3.0/BRUTAL-CAR-Android.apk) · [**Visitar a página do jogo**](https://lordjunnior.github.io/brutal-car/)
 
 ## Assista à corrida
 
@@ -34,7 +34,9 @@
 
 ## Como jogar
 
-[Entre na pista pelo navegador](https://lordjunnior.github.io/brutal-car/jogar/). No celular, vire a tela para a horizontal. O botão AUTO mantém a aceleração e libera o polegar para atirar. Com dois mísseis, toque em Afterburner ou pressione W ou seta para cima três vezes em meio segundo para ganhar dois segundos de impulso.
+[Entre na pista pelo navegador](https://lordjunnior.github.io/brutal-car/jogar/). No celular, vire a tela para a horizontal. A aceleração é automática. Deslize entre as setas para virar. Toque na mira para usar a arma da caixa ou segure para disparar a metralhadora. Segure DRIFT para frear ou derrapar na curva.
+
+Segure o raio para usar o turbo. Com dois mísseis, toque em 2X para acionar o Afterburner. Com a Fúria cheia, toque na chama para usar o especial, segure para usar o turbo ou deslize para cima para acionar o Afterburner. No teclado, pressione W ou a seta para cima três vezes em meio segundo para acionar o Afterburner.
 
 A sucata e as melhorias ficam salvas neste navegador. Limpar os dados do site ou encerrar uma sessão privada pode apagar o progresso.
 

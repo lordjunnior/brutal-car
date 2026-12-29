@@ -23,42 +23,138 @@ window.brutalSave = {
     } catch { return false }
   }
 }
-// One media clock for the soundtrack, independent of the WebAssembly frame rate.
-const deck = new Audio()
-deck.volume = 0.4
-let suspended = false
-let desired = false
-function resumeDeck(){
-  if(!desired || suspended || document.hidden)return
-  deck.play().catch(err=>{
-    if(err.name==='NotAllowedError')document.addEventListener('pointerdown',resumeDeck,{once:true})
-    else if(err.name!=='AbortError')console.error('Rádio Brutal',err.name)
-  })
+// Decode the game's short clips once. The audio thread schedules each voice independently of rendering.
+const sounds=fetch('sounds.json?v=131').then(r=>r.json())
+let ctx,master,score,deck,serial=0,selected
+const clips=new Map(),live=new Map()
+function gain(parent,value){
+  const g=ctx.createGain()
+  g.gain.value=value
+  g.connect(parent)
+  return g
 }
-window.brutalMusic = {
+function ease(param,value,seconds=.025){
+  const now=ctx.currentTime
+  param.cancelScheduledValues(now)
+  param.setValueAtTime(param.value,now)
+  param.linearRampToValueAtTime(value,now+seconds)
+}
+async function initAudio(){
+  ctx=new AudioContext({latencyHint:'interactive'})
+  await ctx.resume()
+  const limiter=ctx.createDynamicsCompressor()
+  limiter.threshold.value=-6
+  limiter.ratio.value=10
+  limiter.knee.value=6
+  limiter.connect(ctx.destination)
+  master=gain(limiter,1)
+  score=gain(master,.39)
+  await Promise.all(Object.entries(await sounds).map(async ([name,data])=>{
+    const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0))
+    clips.set(name,await ctx.decodeAudioData(bytes.buffer))
+  }))
+}
+function stopCue(key){
+  const old=live.get(key)
+  if(!old)return
+  live.delete(key)
+  ease(old.gain.gain,0,.025)
+  old.source.stop(ctx.currentTime+.03)
+}
+function cue(name,key,db,pitch=1){
+  if(!clips.has(name))return
+  if(key==='voice' && name==='whammy' && live.has(key))return
+  stopCue(key)
+  const source=ctx.createBufferSource()
+  source.buffer=clips.get(name)
+  source.loop=key==='engine'||key==='skid'
+  source.playbackRate.value=pitch
+  const volume=10**(db/20)
+  const g=gain(master,0)
+  source.connect(g)
+  ease(g.gain,volume,.006)
+  live.set(key,{source,gain:g,volume,pitch})
+  source.onended=()=>{
+    if(live.get(key)?.source===source)live.delete(key)
+    source.disconnect()
+    g.disconnect()
+  }
+  source.start()
+}
+function freeze(value){
+  for(const [key,v] of live){
+    if(key==='ui')continue
+    ease(v.gain.gain,value?0:v.volume)
+    v.source.playbackRate.value=value?0:v.pitch
+  }
+}
+const players=[]
+function player(){
+  const audio=new Audio()
+  const g=gain(score,0)
+  ctx.createMediaElementSource(audio).connect(g)
+  players.push({audio,g})
+  return players.at(-1)
+}
+function retire(p){
+  if(!p)return
+  ease(p.g.gain,0,.22)
+  clearTimeout(p.timer)
+  p.timer=setTimeout(()=>p.audio.pause(),240)
+}
+window.brutalMusic={
   finished:false,
-  select(file){
-    this.finished=false
-    deck.pause()
-    deck.src='../radio/'+encodeURIComponent(file)
-    deck.load()
-    desired=true
-    resumeDeck()
+  cue,freeze,
+  drive(rate,sliding){
+    const motor=live.get('engine')
+    if(motor && Math.abs(motor.pitch-rate)>.006){
+      motor.pitch=rate
+      motor.source.playbackRate.setTargetAtTime(rate,ctx.currentTime,.04)
+    }
+    if(sliding!==live.has('skid')){
+      if(sliding)cue('drift','skid',-21)
+      else stopCue('skid')
+    }
   },
-  pause(value){suspended=value; if(value)deck.pause();else resumeDeck()},
-  mute(value){deck.muted=value},
-  duck(value){deck.volume=value?0.4*Math.pow(10,-8/20):0.4}
+  reset(){for(const k of live.keys())if(k!=='ui')stopCue(k)},
+  select(file,seconds){
+    this.finished=false
+    const token=++serial
+    const last=players.find(p=>p.audio===deck)
+    const next=players.find(p=>p!==last)||player()
+    selected=next.audio
+    clearTimeout(next.timer)
+    next.audio.pause()
+    next.audio.src='../radio/'+encodeURIComponent(file)
+    next.g.gain.cancelScheduledValues(ctx.currentTime)
+    next.g.gain.value=0
+    next.audio.onended=()=>{if(token===serial)this.finished=true}
+    next.audio.onplaying=()=>{
+      if(token!==serial)return
+      next.audio.onplaying=null
+      retire(last)
+      deck=next.audio
+      ease(next.g.gain,1,seconds)
+    }
+    next.audio.play().catch(e=>{if(token===serial && e.name!=='AbortError')console.error('Rádio',e.name)})
+  },
+  pause(value){
+    if(value)players.forEach(p=>p.audio.pause())
+    else if(selected && !selected.ended && selected.paused)selected.play().catch(()=>{})
+    freeze(value)
+  },
+  mute(value){ease(master.gain,value?0:1)},
+  duck(value){ease(score.gain,value ? .155 : .39,value ? .06 : .25)}
 }
-deck.onended=()=>{
-  if(!deck.ended)return
-  desired=false
-  window.brutalMusic.finished=true
-}
-document.addEventListener('visibilitychange',()=>document.hidden?deck.pause():resumeDeck())
-addEventListener('pagehide',()=>deck.pause())
+document.addEventListener('visibilitychange',()=>{
+  if(!ctx)return
+  if(document.hidden)ctx.suspend()
+  else ctx.resume()
+})
+addEventListener('pagehide',()=>players.forEach(p=>p.audio.pause()))
 const loaded = new Map()
 async function loadBrutal(file) {
-  const response = await fetch(file + '.bin?v=touch1')
+  const response = await fetch(file + '.bin?v=m131')
   if (!response.ok) throw Error('Download indisponível: ' + file)
   const total = Number(response.headers.get('content-length'))
   let count = 0
@@ -100,7 +196,7 @@ async function prepare() {
   fit()
   const engine = new Engine({canvas, executable:'brutal', canvasResizePolicy:0, ensureCrossOriginIsolationHeaders:false,
     onExit:()=>location.replace('../')})
-  await Promise.all([engine.init('brutal'),engine.preloadFile('brutal.pck','brutal.pck')])
+  await Promise.all([sounds,engine.init('brutal'),engine.preloadFile('brutal.pck','brutal.pck')])
   meter.value = 100
   message.textContent = 'Tudo pronto • 100%'
   start.hidden = false
@@ -112,6 +208,7 @@ async function prepare() {
     }
     canvas.focus()
     try {
+      await initAudio()
       await engine.start({args:['--main-pack','brutal.pck']})
       splash.hidden = true
       canvas.focus()
