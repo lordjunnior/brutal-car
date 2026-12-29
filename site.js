@@ -12,6 +12,8 @@ drivers.forEach(([name,car,stats,power,effect],i) => {
   button.innerHTML = `<img alt="" src="p${i}.webp"><span>${name}</span>`
   el('grid').append(button)
   button.onclick = () => {
+    el('pilotos').style.setProperty('--portrait', 'url(p'+i+'.webp)')
+    el('pilotos').style.setProperty('--vehicle', 'url(v'+i+'.webp)')
     for(const b of el('grid').children) b.setAttribute('aria-pressed', b===button)
     el('car').src = `v${i}.webp`
     el('car').alt = car
@@ -39,6 +41,22 @@ viewer.onclick=()=>viewer.close()
 const cover=document.querySelector('.cover')
 const sparks=document.querySelector('.sparks')
 const motion=matchMedia('(prefers-reduced-motion:no-preference)')
+const rush=el('rush')
+const replay=el('replay')
+let rolling=motion.matches
+let inView=false
+function roll(){
+  if(inView && rolling)rush.play().catch(()=>{if(inView && rolling){rolling=false;roll()}})
+  else rush.pause()
+  replay.textContent=rolling?'Ⅱ':'▶'
+  replay.setAttribute('aria-label',(rolling?'Pausar':'Reproduzir')+' corrida de fundo')
+}
+replay.onclick=()=>{rolling=!rolling;roll()}
+motion.addEventListener('change',()=>{rolling=motion.matches;roll()})
+new IntersectionObserver(([entry])=>{
+  inView=entry.isIntersecting
+  roll()
+}).observe(rush)
 for(let i=0;i<26;i++){
   const spark=document.createElement('i')
   const x=4+Math.random()*24, y=Math.random()*12-7

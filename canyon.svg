@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+<defs>
+<linearGradient id="dust" x2="0" y2="1"><stop stop-color="#a14347"/><stop offset="1" stop-color="#422041"/></linearGradient>
+<pattern id="print" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#140d29"/></pattern>
+<path id="wall" d="M0 83 52 75 69 102 73 135 83 138 88 255 103 269 110 297 138 299 146 316 151 373 198 402 259 435 312 451 339 494 437 532 467 567 653 622 800 655V800H0Z"/>
+</defs>
+<path fill="#451f41" d="M0 300 127 333 151 364 188 354 201 189 218 177 240 185 249 318 271 321 275 362 295 376 338 392 358 410 425 438 456 456 487 455 504 337 519 335 526 359 546 363 554 469 582 474 590 444 613 436 634 450 642 511 800 570V800H0Z"/>
+<path fill="#1d1331" d="m0 309 228 31 6 27 45 15 1 33 68 10 24 52 174 42 16 30 238 51v200H0Z"/>
+<use href="#wall" fill="url(#dust)"/>
+<path fill="#281435" d="m0 90 48-9 13 26 5 114-20-81 2 124 25 30-73-12Zm0 211 129 6 11 18-87-11 84 26 2 34-139-20Zm0 88 162 9 94 51-104-18 146 38 22 29-320-36Zm0 93 318 34 89 29-206-17 250 48 144 53-595-46Zm0 126 347 35-123 3 481 70-705 1Z"/>
+<use href="#wall" fill="url(#print)"/>
+<path fill="#120d24" d="M0 585 800 735V800H0Z"/>
+<path fill="none" stroke="#130e28" stroke-linecap="round" stroke-width="19" d="M203 646V470m0 112q-43 0-43-32v-41m44 47q35 0 35-35v-19"/>
+</svg>

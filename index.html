@@ -11,10 +11,10 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" as="font" type="font/ttf" href="barlowcondensed-BarlowCondensed-ExtraBoldItalic.ttf" crossorigin>
-<link rel="stylesheet" href="site.css?v=web2">
-<script defer src="site.js?v=web2"></script>
+<link rel="stylesheet" href="site.css?v=finish3">
+<script defer src="site.js?v=finish3"></script>
 </head>
-<body class="showroom">
+<body class="showroom" id="topo">
 <header><nav class="wrap"><a href="#inicio" class="brand"><img src="icon.png" width="46" height="46" alt=""> BRUTAL CAR</a>
 <div><a href="#jogo">O jogo</a><a href="#pilotos">Pilotos</a><a href="#galeria">Galeria</a></div>
 <a class="small" href="#baixar">Baixar <span>↓</span></a></nav></header>
@@ -35,7 +35,7 @@
 <a href="#pilotos"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26C1 15 5 4 16 4q11 0 13 12H14l3 5h12v5H5Z"/><circle cx="9" cy="16" r="1"/></svg>5 pilotos</a>
 <a href="#baixar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14v7q0 8-7 9-7-1-7-9V4Zm0 3H3q0 9 7 9m13-9h6q0 9-7 9m-6 4v7m-7 1h14"/></svg>1 vencedor</a>
 </div>
-<section class="wrap" id="jogo">
+<section id="jogo"><div class="desert-sun" aria-hidden="true"></div><div class="wrap">
 <div class="eyebrow">Na pista</div>
 <h2>O cânion <em>não perdoa.</em></h2>
 <div class="clips">
@@ -45,14 +45,14 @@
 <p>Blindagem zerada? Você tem até cinco segundos para finalizar o rival. Pegue a sucata dourada e invista na garagem.</p></article>
 </div>
 <button id="motion" type="button">Reproduzir GIFs</button>
-</section>
+</div></section>
 <section id="pilotos"><div class="wrap">
 <div class="eyebrow">Grid de largada</div>
 <h2>Escolha <em>seu piloto.</em></h2>
 <div id="grid" role="group" aria-label="Pilotos"></div>
 <div id="spec" aria-live="polite"><img id="car" alt=""><div><h3 id="driver"></h3><p id="stats"></p></div><div><h4 id="power"></h4><p id="effect"></p></div></div>
 </div></section>
-<section class="wrap" id="galeria">
+<section id="galeria"><div class="wrap">
 <div class="eyebrow">Capturas do jogo</div>
 <h2>Do asfalto <em>à garagem.</em></h2>
 <div class="photos">
@@ -71,13 +71,26 @@
 <dt>E / Shift</dt><dd>Especial com 100% de Fúria</dd><dt>↑ ↑ ↑</dt><dd>Afterburner com dois mísseis</dd>
 <dt>Esc / F11</dt><dd>Pausa / Tela cheia</dd>
 <dt>Tab / V</dt><dd>Trocar de carro no treino / Alternar som</dd>
-</dl></details></section>
-<section id="baixar"><div class="wrap">
+</dl></details></div></section>
+<section id="baixar">
+<video id="rush" muted loop playsinline preload="none" poster="grid.webp" aria-hidden="true" src="arrancada.mp4"></video>
+<div class="wrap">
 <h2>Hora de <em>acelerar.</em></h2>
 <div class="actions"><a class="cta" href="https://github.com/lordjunnior/brutal-car/releases/download/v1.1.0/BRUTAL-CAR-Windows.exe">Baixar para Windows <span>↓</span></a><a class="cta play" href="jogar/">Jogar no navegador <span>&#9654;</span></a></div>
-<p>Jogo solo offline • Windows x64 • Vulkan • 126 MB</p>
+<p>Windows x64 · Vulkan · 126 MB <span> / Navegador · WebGL 2 · 16 MB</span></p>
 <a href="https://github.com/lordjunnior/brutal-car/releases/tag/v1.1.0">Ver detalhes e SHA-256 no GitHub ↗</a>
-</div></section>
+</div><button id="replay" type="button" aria-label="Pausar corrida de fundo">Ⅱ</button></section>
 </main>
-<footer class="wrap"><a class="brand" href="#inicio"><img src="icon.png" width="34" height="34" alt="">BRUTAL CAR</a><a href="https://github.com/lordjunnior">Lord Junnior ↗</a></footer>
+<footer class="finish">
+<div class="wrap">
+<div class="crest"><i></i><img loading="lazy" src="forja.svg" alt="" width="104" height="117"><i></i></div>
+<a class="wordmark" href="#topo">BRUTAL <b>CAR</b></a>
+<div class="submark">Metal &amp; Destruição</div>
+<div class="pitlinks"><a href="#jogo">O jogo</a><a href="#pilotos">Pilotos</a><a href="#galeria">Galeria</a><a href="#baixar">Jogar</a></div>
+<div class="credits">
+<a href="https://github.com/lordjunnior"><img src="icon.png" width="38" height="38" alt="">Um jogo de <strong>Lord Junnior ↗</strong></a>
+<a href="https://github.com/lordjunnior/brutal-car/releases/tag/v1.1.0">Versão 1.1.0</a>
+<a href="#topo">Voltar ao topo <b>↑</b></a>
+</div>
+</div></footer>
 </body></html>
