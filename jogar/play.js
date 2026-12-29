@@ -154,7 +154,7 @@ document.addEventListener('visibilitychange',()=>{
 addEventListener('pagehide',()=>players.forEach(p=>p.audio.pause()))
 const loaded = new Map()
 async function loadBrutal(file) {
-  const response = await fetch(file + '.bin?v=m131')
+  const response = await fetch(file + '.bin?v=m131b')
   if (!response.ok) throw Error('Download indisponível: ' + file)
   const total = Number(response.headers.get('content-length'))
   let count = 0
@@ -171,7 +171,7 @@ async function loadBrutal(file) {
   return new Response(body, {headers:{'Content-Type':file.endsWith('wasm')?'application/wasm':'application/octet-stream'}})
 }
 function fit() {
-  const scale = Math.min(devicePixelRatio,(navigator.maxTouchPoints?1440:1920)/canvas.clientWidth,1080/canvas.clientHeight)
+  const scale = Math.min(devicePixelRatio,(navigator.maxTouchPoints?1080:1920)/canvas.clientWidth,1080/canvas.clientHeight)
   canvas.width = Math.round(canvas.clientWidth*scale)
   canvas.height = Math.round(canvas.clientHeight*scale)
 }
