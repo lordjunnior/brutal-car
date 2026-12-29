@@ -11,22 +11,30 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" as="font" type="font/ttf" href="barlowcondensed-BarlowCondensed-ExtraBoldItalic.ttf" crossorigin>
-<link rel="stylesheet" href="site.css">
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="site.css?v=web2">
+<script defer src="site.js?v=web2"></script>
 </head>
-<body>
+<body class="showroom">
 <header><nav class="wrap"><a href="#inicio" class="brand"><img src="icon.png" width="46" height="46" alt=""> BRUTAL CAR</a>
 <div><a href="#jogo">O jogo</a><a href="#pilotos">Pilotos</a><a href="#galeria">Galeria</a></div>
 <a class="small" href="#baixar">Baixar <span>↓</span></a></nav></header>
 <main id="inicio">
 <section class="hero">
-<img src="menu.webp" alt="Brutal Car: Metal &amp; Destruição. Um Opala armado foge de um caminhão no deserto ao pôr do sol." fetchpriority="high">
+<figure class="cover">
+<img src="menu.webp" width="1672" height="941" alt="Brutal Car: Metal &amp; Destruição. Um Opala armado foge de um caminhão no deserto ao pôr do sol." fetchpriority="high">
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="sparks" aria-hidden="true"></div>
+</figure>
 <div><h1>Brutal Car <br>Metal &amp; Destruição</h1>
 <p>Heavy metal no talo. Vença na terceira volta ou tire todos os rivais da pista.</p>
 <div class="actions"><a class="cta" href="https://github.com/lordjunnior/brutal-car/releases/download/v1.1.0/BRUTAL-CAR-Windows.exe">Baixar para Windows <span>↓</span></a><a class="cta play" href="jogar/">Jogar no navegador <span>&#9654;</span></a></div>
-<small>Windows 64 bits &nbsp; / &nbsp; 126 MB &nbsp; / &nbsp; v1.1.0</small>
+<small>Windows 64 bits · 126 MB <span> &nbsp; / &nbsp; Web · 16 MB</span></small>
 </div></section>
-<div class="ribbon"><b>3 voltas</b><b>5 pilotos</b><b>1 vencedor</b></div>
+<div class="ribbon" role="navigation" aria-label="Explore o jogo">
+<a href="#jogo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28 9 4h20l-3 15H7M8 11h19M16 4l-3 15M23 4l-3 15"/></svg>3 voltas</a>
+<a href="#pilotos"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26C1 15 5 4 16 4q11 0 13 12H14l3 5h12v5H5Z"/><circle cx="9" cy="16" r="1"/></svg>5 pilotos</a>
+<a href="#baixar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14v7q0 8-7 9-7-1-7-9V4Zm0 3H3q0 9 7 9m13-9h6q0 9-7 9m-6 4v7m-7 1h14"/></svg>1 vencedor</a>
+</div>
 <section class="wrap" id="jogo">
 <div class="eyebrow">Na pista</div>
 <h2>O cânion <em>não perdoa.</em></h2>

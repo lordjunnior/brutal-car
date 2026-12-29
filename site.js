@@ -35,3 +35,38 @@ for (const a of document.querySelectorAll('.photos a')) a.onclick=e=>{
   viewer.showModal()
 }
 viewer.onclick=()=>viewer.close()
+
+const cover=document.querySelector('.cover')
+const sparks=document.querySelector('.sparks')
+const motion=matchMedia('(prefers-reduced-motion:no-preference)')
+for(let i=0;i<26;i++){
+  const spark=document.createElement('i')
+  const x=4+Math.random()*24, y=Math.random()*12-7
+  spark.style.cssText=`--x:-${x}vw;--y:${y}vw;--angle:${-Math.atan(y/x)}rad;--size:${.2+Math.random()*1.2}vw;--time:${.55+Math.random()*1.25}s;--delay:-${i*.15}s`
+  sparks.append(spark)
+}
+let queued=false
+function updateDepth(){
+  if(queued)return
+  queued=true
+  requestAnimationFrame(()=>{
+    const distance=motion.matches && innerWidth>760 ? Math.min(innerWidth*.06,Math.max(0,scrollY)*.13) : 0
+    cover.style.setProperty('--depth',distance+'px')
+    queued=false
+  })
+}
+addEventListener('scroll',updateDepth,{passive:true})
+addEventListener('resize',updateDepth)
+motion.addEventListener('change',updateDepth)
+updateDepth()
+const reveal=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+    entry.target.classList.add('enter')
+    reveal.unobserve(entry.target)
+  }
+},{threshold:.08})
+document.querySelectorAll('.showroom h2,.clips article,#grid,#spec,.photos a,#baixar .wrap').forEach(node=>reveal.observe(node))
+el('grid').addEventListener('click',()=>{
+  el('car').classList.remove('arrive')
+  requestAnimationFrame(()=>requestAnimationFrame(()=>el('car').classList.add('arrive')))
+})
