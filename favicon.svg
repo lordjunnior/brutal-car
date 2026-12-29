@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512">
+<defs>
+<linearGradient id="metal" x2="0" y2="1">
+<stop stop-color="#fff"/><stop offset=".42" stop-color="#c4ccf9"/><stop offset=".48" stop-color="#ffffff"/><stop offset=".5" stop-color="#ff8426"/><stop offset=".72" stop-color="#ff3e0c"/><stop offset="1" stop-color="#ffd22d"/>
+</linearGradient>
+<linearGradient id="bg" x2=".3" y2="1"><stop stop-color="#3c1e4f"/><stop offset="1" stop-color="#090616"/></linearGradient>
+</defs>
+<rect x="3" y="3" width="122" height="122" rx="28" fill="url(#bg)" stroke="#ff7623" stroke-width="5"/>
+<path fill="#ff4d14" d="M7 38h50l-9 11H19zm1 19h44l-7 10H18zm0 18h33l-6 10H17z"/>
+<path d="M42 23L119 16 103 28Q117 48 95 64Q117 79 88 100L15 112 30 98 52 32Z" fill="#c92c10" transform="translate(0 5)"/>
+<path d="M42 23L119 16 103 28Q117 48 95 64Q117 79 88 100L15 112 30 98 52 32Z M69 39L64 54 81 52Q95 37 81 38Z M58 71L52 88 74 85Q87 71 76 69Z" fill="url(#metal)" fill-rule="evenodd" stroke="#140921" stroke-width="4" stroke-linejoin="round"/>
+<path fill="#ffca32" d="m73 109 37-6-12 9H68z"/>
+</svg>
