@@ -11,13 +11,24 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preload" as="font" type="font/ttf" href="barlowcondensed-BarlowCondensed-ExtraBoldItalic.ttf" crossorigin>
-<link rel="stylesheet" href="site.css?v=finish3">
-<script defer src="site.js?v=finish3"></script>
+<link rel="stylesheet" href="site.css?v=radio12">
+<script defer src="site.js?v=radio12"></script>
 </head>
 <body class="showroom" id="topo">
 <header><nav class="wrap"><a href="#inicio" class="brand"><img src="icon.png" width="46" height="46" alt=""> BRUTAL CAR</a>
 <div><a href="#jogo">O jogo</a><a href="#pilotos">Pilotos</a><a href="#galeria">Galeria</a></div>
-<a class="small" href="#baixar">Baixar <span>↓</span></a></nav></header>
+<a class="small" href="#baixar">Baixar <span>↓</span></a></nav>
+<section id="station" aria-label="Rádio Brutal">
+<audio id="metal" preload="none"></audio>
+<strong><i aria-hidden="true"></i>Rádio Brutal</strong>
+<button id="prev" aria-label="Faixa anterior">◀◀</button>
+<button id="listen" aria-label="Tocar música" title="Tocar música">▶</button>
+<button id="next" aria-label="Próxima faixa">▶▶</button>
+<select id="song" aria-label="Escolher música"></select>
+<output id="clock">00:00</output>
+<label>VOL <input type="range" id="volume" min="0" max="100" value="40" aria-label="Volume da música"></label>
+<span id="radioError" role="status"></span>
+</section></header>
 <main id="inicio">
 <section class="hero">
 <figure class="cover">
@@ -27,8 +38,8 @@
 </figure>
 <div><h1>Brutal Car <br>Metal &amp; Destruição</h1>
 <p>Heavy metal no talo. Vença na terceira volta ou tire todos os rivais da pista.</p>
-<div class="actions"><a class="cta" href="https://github.com/lordjunnior/brutal-car/releases/download/v1.1.0/BRUTAL-CAR-Windows.exe">Baixar para Windows <span>↓</span></a><a class="cta play" href="jogar/">Jogar no navegador <span>&#9654;</span></a></div>
-<small>Windows 64 bits · 126 MB <span> &nbsp; / &nbsp; Web · 16 MB</span></small>
+<div class="actions"><a class="cta" href="https://github.com/lordjunnior/brutal-car/releases/download/v1.2.0/BRUTAL-CAR-Windows.exe">Baixar para Windows <span>↓</span></a><a class="cta play" href="jogar/">Jogar no navegador <span>&#9654;</span></a></div>
+<small>Windows 64 bits · 173 MB <span> &nbsp; / &nbsp; Web · 40 MB</span></small>
 </div></section>
 <div class="ribbon" role="navigation" aria-label="Explore o jogo">
 <a href="#jogo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28 9 4h20l-3 15H7M8 11h19M16 4l-3 15M23 4l-3 15"/></svg>3 voltas</a>
@@ -70,15 +81,16 @@
 <dt>Espaço</dt><dd>Metralhadora</dd><dt>Z / X / Mouse</dt><dd>Arma da caixa</dd>
 <dt>E / Shift</dt><dd>Especial com 100% de Fúria</dd><dt>↑ ↑ ↑</dt><dd>Afterburner com dois mísseis</dd>
 <dt>Esc / F11</dt><dd>Pausa / Tela cheia</dd>
+<dt>T / M</dt><dd>Rádio Brutal / Próxima faixa na corrida</dd>
 <dt>Tab / V</dt><dd>Trocar de carro no treino / Alternar som</dd>
 </dl></details></div></section>
 <section id="baixar">
 <video id="rush" muted loop playsinline preload="none" poster="grid.webp" aria-hidden="true" src="arrancada.mp4"></video>
 <div class="wrap">
 <h2>Hora de <em>acelerar.</em></h2>
-<div class="actions"><a class="cta" href="https://github.com/lordjunnior/brutal-car/releases/download/v1.1.0/BRUTAL-CAR-Windows.exe">Baixar para Windows <span>↓</span></a><a class="cta play" href="jogar/">Jogar no navegador <span>&#9654;</span></a></div>
-<p>Windows x64 · Vulkan · 126 MB <span> / Navegador · WebGL 2 · 16 MB</span></p>
-<a href="https://github.com/lordjunnior/brutal-car/releases/tag/v1.1.0">Ver detalhes e SHA-256 no GitHub ↗</a>
+<div class="actions"><a class="cta" href="https://github.com/lordjunnior/brutal-car/releases/download/v1.2.0/BRUTAL-CAR-Windows.exe">Baixar para Windows <span>↓</span></a><a class="cta play" href="jogar/">Jogar no navegador <span>&#9654;</span></a></div>
+<p>Windows x64 · Vulkan · 173 MB <span> / Navegador · WebGL 2 · 40 MB</span></p>
+<a href="https://github.com/lordjunnior/brutal-car/releases/tag/v1.2.0">Ver detalhes e SHA-256 no GitHub ↗</a>
 </div><button id="replay" type="button" aria-label="Pausar corrida de fundo">Ⅱ</button></section>
 </main>
 <footer class="finish">
@@ -89,7 +101,7 @@
 <div class="pitlinks"><a href="#jogo">O jogo</a><a href="#pilotos">Pilotos</a><a href="#galeria">Galeria</a><a href="#baixar">Jogar</a></div>
 <div class="credits">
 <a href="https://github.com/lordjunnior"><img src="icon.png" width="38" height="38" alt="">Um jogo de <strong>Lord Junnior ↗</strong></a>
-<a href="https://github.com/lordjunnior/brutal-car/releases/tag/v1.1.0">Versão 1.1.0</a>
+<a href="https://github.com/lordjunnior/brutal-car/releases/tag/v1.2.0">Versão 1.2.0</a>
 <a href="#topo">Voltar ao topo <b>↑</b></a>
 </div>
 </div></footer>

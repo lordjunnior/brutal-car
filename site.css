@@ -187,3 +187,20 @@ body{font-size:16px}
 @keyframes rev{50%{transform:scale(1.28) rotate(-13deg)}}
 @keyframes fly{0%{opacity:0}10%{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--angle))}}
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{transition:none!important}.lights{opacity:.3}}
+.showroom header{position:sticky;top:clamp(-92px,-5vw,-60px);z-index:5}
+.showroom :is(section[id],#inicio){scroll-margin-top:56px}
+#station{display:flex;justify-content:center;align-items:center;gap:10px;background:linear-gradient(110deg,#1e1028,#351a30 48%,#170f24);border-block:1px solid #583046;padding:6px 2%;height:54px}
+#station strong{display:flex;align-items:center;gap:10px;font:23px/1 Grid,Impact,sans-serif;color:var(--gold);text-transform:uppercase;margin-right:14px}
+#station i{width:21px;height:21px;background:repeating-linear-gradient(90deg,var(--fire) 0 3px,transparent 3px 6px);clip-path:polygon(0 22%,25% 22%,25% 0,50% 0,50% 42%,80% 42%,80% 15%,100% 15%,100% 100%,0 100%);transform-origin:bottom}
+@media(prefers-reduced-motion:no-preference){#station.playing i{animation:meter .42s ease-in-out infinite alternate}}
+@keyframes meter{to{transform:scaleY(.42)}}
+#station button{background:none;border:0;font:12px Arial,sans-serif;letter-spacing:-2px;width:34px;height:38px;padding:0}
+#station #listen{font:bold 17px Arial,sans-serif;background:var(--gold);color:var(--ink);width:47px;transform:skew(-9deg);border-left:4px solid var(--fire)}
+#station button:hover{color:var(--gold)}#station #listen:hover{background:white}
+#song{background:#160d21;color:var(--cream);font:16px Text,Arial,sans-serif;border:1px solid #744454;padding:7px 9px;width:245px;cursor:pointer}
+#station label,#clock{display:flex;align-items:center;gap:8px;color:var(--cream);font-size:12px;letter-spacing:.08em}
+#clock{font-variant-numeric:tabular-nums;width:44px}
+#volume{accent-color:var(--gold);width:86px;cursor:pointer}
+#radioError:not(:empty){position:absolute;top:100%;background:var(--ink);padding:8px;font-size:14px}
+@media(max-width:800px){#station{gap:4px}#station strong{font-size:18px;margin:0}#clock,#station i{display:none}#song{width:min(32vw,200px);font-size:13px;padding:7px 2px}#station label{font-size:0;gap:0}#volume{width:11vw}#station button{width:28px}#station #listen{width:36px}}
+@media(max-width:530px){#station strong{max-width:51px;font-size:16px}#station{justify-content:space-evenly}#song{min-width:0;flex:1}}

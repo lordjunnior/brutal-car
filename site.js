@@ -6,6 +6,49 @@ const drivers = [
   ['Zé do Gás','Botijão Turbinado','900 kg • 1.200 HP','Entrega Expressa','Quatro botijões quicam pela pista e deixam um rastro de fogo.']
 ]
 const el = id => document.getElementById(id)
+const metal=el('metal'), song=el('song'), listen=el('listen')
+for(const [key,label,versions] of [
+  ['menu_garage','Oficina',4],['race_action','Pista & Combate',3],
+  ['final_lap','Fúria Metal',4],['victory','Vitória',4],['defeat','Derrota',4],
+  ['bonus_ze_do_gas','Zé do Gás',2],['bonus_carmela','Dona Carmela',2]
+]){
+  for(let v=key==='bonus_carmela'?2:1;v<=versions;v++){
+    song.add(new Option(label+' / 0'+v,'radio/'+key+'_v'+v+'.mp3'))
+  }
+}
+function updatePlayer(){
+  const active=!metal.paused
+  el('station').classList.toggle('playing',active)
+  listen.textContent=active?'Ⅱ':'▶'
+  listen.title=active?'Pausar música':'Tocar música'
+  listen.setAttribute('aria-label',listen.title)
+}
+async function playSong(){
+  el('radioError').textContent=''
+  if(metal.getAttribute('src')!==song.value)metal.src=song.value
+  try{await metal.play()}
+  catch(error){
+    if(error.name!=='AbortError')el('radioError').textContent='Não foi possível tocar. Tente outra faixa.'
+    updatePlayer()
+  }
+}
+function skip(step){
+  song.selectedIndex=(song.selectedIndex+step+song.length)%song.length
+  playSong()
+}
+metal.onplay=metal.onpause=updatePlayer
+metal.onended=()=>skip(1)
+metal.ontimeupdate=()=>{
+  const s=Math.floor(metal.currentTime)
+  el('clock').value=[Math.floor(s/60),s%60].map(n=>String(n).padStart(2,'0')).join(':')
+}
+listen.onclick=()=>metal.paused?playSong():metal.pause()
+song.onchange=playSong
+el('next').onclick=()=>skip(1)
+el('prev').onclick=()=>skip(-1)
+el('volume').oninput=()=>{metal.volume=el('volume').value/100}
+el('volume').oninput()
+addEventListener('pagehide',()=>metal.pause())
 drivers.forEach(([name,car,stats,power,effect],i) => {
   const button = document.createElement('button')
   button.className='pilot'
