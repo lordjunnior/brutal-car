@@ -21,7 +21,7 @@ window.brutalSave = {
 }
 const loaded = new Map()
 async function loadBrutal(file) {
-  const response = await fetch(file + '.bin')
+  const response = await fetch(file + '.bin?v=grid6')
   if (!response.ok) throw Error('Download indisponível: ' + file)
   const total = Number(response.headers.get('content-length'))
   let count = 0

@@ -1,16 +1,17 @@
 const drivers = [
   ['Mestre Tião','Trovão de Aço','4.500 kg • 4.000 HP','Chuva de Sucata Magnética','Puxe os rivais para perto e detone a sucata ao seu redor.'],
-  ['Dona Carmela','Opala Exorcista','1.500 kg • 1.900 HP','Almas Penadas','Três espíritos roubam vida e invertem a direção do rival.'],
-  ['DJ Kaboom','Paredão Móvel','1.900 kg • 2.400 HP','Grave Sísmico','Uma onda de grave empurra os rivais para fora da trajetória.'],
+  ['Velha Carcomida','Opala Exorcista','1.500 kg • 1.900 HP','Almas Penadas','Três espíritos roubam vida e invertem a direção do rival.'],
+  ['Blade 171','Paredão Móvel','1.900 kg • 2.400 HP','Grave Sísmico','Uma onda de grave empurra os rivais para fora da trajetória.'],
   ['Padre Severino','Extrema Unção','2.800 kg • 3.000 HP','Caixão-Torpedo','Dispare um caixão guiado que explode ao atingir o alvo.'],
-  ['Zé do Gás','Botijão Turbinado','900 kg • 1.200 HP','Entrega Expressa','Quatro botijões quicam pela pista e deixam um rastro de fogo.']
+  ['Zé do Gás','Botijão Turbinado','900 kg • 1.200 HP','Entrega Expressa','Quatro botijões quicam pela pista e deixam um rastro de fogo.'],
+  ['Reigota','Interceptor V8','1.650 kg • 2.000 HP','Descarga V8','Dispare uma rajada perfurante. As chamas laterais dão impulso e queimam quem tentar passar.']
 ]
 const el = id => document.getElementById(id)
 const metal=el('metal'), song=el('song'), listen=el('listen')
 for(const [key,label,versions] of [
   ['menu_garage','Oficina',4],['race_action','Pista & Combate',3],
   ['final_lap','Fúria Metal',4],['victory','Vitória',4],['defeat','Derrota',4],
-  ['bonus_ze_do_gas','Zé do Gás',2],['bonus_carmela','Dona Carmela',2]
+  ['bonus_ze_do_gas','Zé do Gás',2],['bonus_carmela','Velha Carcomida',2]
 ]){
   for(let v=key==='bonus_carmela'?2:1;v<=versions;v++){
     song.add(new Option(label+' / 0'+v,'radio/'+key+'_v'+v+'.mp3'))

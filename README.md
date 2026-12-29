@@ -2,9 +2,9 @@
 
 # BRUTAL CAR • Metal & Destruição
 
-**Três voltas, cinco pilotos, um vencedor.** Chegue primeiro ou tire todos os rivais da pista.
+**Três voltas, seis pilotos, um vencedor.** Chegue primeiro ou tire todos os rivais da pista.
 
-[**Baixar para Windows x64**](https://github.com/lordjunnior/brutal-car/releases/download/v1.2.0/BRUTAL-CAR-Windows.exe) · [**Visitar a página do jogo**](https://lordjunnior.github.io/brutal-car/)
+[**Baixar para Windows x64**](https://github.com/lordjunnior/brutal-car/releases/download/v1.3.0/BRUTAL-CAR-Windows.exe) · [**Visitar a página do jogo**](https://lordjunnior.github.io/brutal-car/)
 
 ## Assista à corrida
 
@@ -14,15 +14,16 @@
 
 ## Escolha seu piloto
 
-![Os cinco pilotos de BRUTAL CAR](select.webp)
+![Os seis pilotos de BRUTAL CAR](select.webp)
 
 | Piloto | Veículo | Especial |
 |---|---|---|
 | Mestre Tião | Trovão de Aço | Chuva de Sucata Magnética |
-| Dona Carmela | Opala Exorcista | Almas Penadas |
-| DJ Kaboom | Paredão Móvel | Grave Sísmico |
+| Velha Carcomida | Opala Exorcista | Almas Penadas |
+| Blade 171 | Paredão Móvel | Grave Sísmico |
 | Padre Severino | Extrema Unção | Caixão-Torpedo |
 | Zé do Gás | Botijão Turbinado | Entrega Expressa |
+| Reigota | Interceptor V8 | Descarga V8 |
 
 ## Do asfalto à garagem
 
@@ -33,7 +34,7 @@
 
 ## Como jogar
 
-Baixe o executável de 173 MB e abra no Windows x64 com suporte a Vulkan. O jogo funciona offline, com um jogador e quatro rivais controlados pelo computador.
+Baixe o executável de 174 MB e abra no Windows x64 com suporte a Vulkan. O jogo funciona offline, com um jogador e cinco rivais controlados pelo computador.
 
 Na página, aperte Play na Rádio Brutal e escolha uma das 22 faixas. No jogo, **T** abre a rádio, **M** avança na corrida e **V** alterna o som. Escolha entre o modo dinâmico e travar uma faixa. Use **Tab** no treino para trocar de carro.
 
