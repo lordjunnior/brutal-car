@@ -4,7 +4,7 @@
 
 **Três voltas, cinco pilotos, um vencedor.** Chegue primeiro ou tire todos os rivais da pista.
 
-[**Baixar para Windows x64**](https://github.com/lordjunnior/brutal-car/releases/download/v1.0.0/BRUTAL-CAR-Windows.exe) · [**Visitar a página do jogo**](https://lordjunnior.github.io/brutal-car/)
+[**Baixar para Windows x64**](https://github.com/lordjunnior/brutal-car/releases/download/v1.1.0/BRUTAL-CAR-Windows.exe) · [**Visitar a página do jogo**](https://lordjunnior.github.io/brutal-car/)
 
 ## Assista à corrida
 
@@ -33,9 +33,9 @@
 
 ## Como jogar
 
-Baixe o executável de 123 MB e abra no Windows x64 com suporte a Vulkan. O jogo funciona offline, com um jogador e quatro rivais controlados pelo computador.
+Baixe o executável de 126 MB e abra no Windows x64 com suporte a Vulkan. O jogo funciona offline, com um jogador e quatro rivais controlados pelo computador.
 
-No treino, use **Tab** para testar os cinco carros. A Rádio Brutal toca **Forja de Aço** na garagem e **Asfalto em Chamas** na corrida. Use **V** para alternar o som.
+No treino, use **Tab** para testar os cinco carros. A Rádio Brutal toca **Forja de Aço** na garagem, alterna **Asfalto em Chamas** e **Cânion de Ferro** durante a prova e fecha com **Coroa de Fogo** nos resultados. Use **V** para alternar o som.
 
 - **WASD ou setas** para dirigir, **C** para derrapar e **F** para turbo.
 - **Espaço** para atirar e **Z** para usar a arma da caixa.

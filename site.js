@@ -1,9 +1,9 @@
 const drivers = [
-  ['Mestre Tião','Trovão de Aço','4.500 kg • 1.400 HP','Chuva de Sucata Magnética','Puxe os rivais para perto e detone a sucata ao seu redor.'],
-  ['Dona Carmela','Opala Exorcista','1.500 kg • 950 HP','Almas Penadas','Três espíritos roubam vida e invertem a direção do rival.'],
-  ['DJ Kaboom','Paredão Móvel','1.700 kg • 900 HP','Grave Sísmico','Uma onda de grave empurra os rivais para fora da trajetória.'],
-  ['Padre Severino','Extrema Unção','1.800 kg • 1.000 HP','Caixão-Torpedo','Dispare um caixão guiado que explode ao atingir o alvo.'],
-  ['Zé do Gás','Botijão Turbinado','1.100 kg • 720 HP','Entrega Expressa','Quatro botijões quicam pela pista e deixam um rastro de fogo.']
+  ['Mestre Tião','Trovão de Aço','4.500 kg • 4.000 HP','Chuva de Sucata Magnética','Puxe os rivais para perto e detone a sucata ao seu redor.'],
+  ['Dona Carmela','Opala Exorcista','1.500 kg • 1.900 HP','Almas Penadas','Três espíritos roubam vida e invertem a direção do rival.'],
+  ['DJ Kaboom','Paredão Móvel','1.900 kg • 2.400 HP','Grave Sísmico','Uma onda de grave empurra os rivais para fora da trajetória.'],
+  ['Padre Severino','Extrema Unção','2.800 kg • 3.000 HP','Caixão-Torpedo','Dispare um caixão guiado que explode ao atingir o alvo.'],
+  ['Zé do Gás','Botijão Turbinado','900 kg • 1.200 HP','Entrega Expressa','Quatro botijões quicam pela pista e deixam um rastro de fogo.']
 ]
 const el = id => document.getElementById(id)
 drivers.forEach(([name,car,stats,power,effect],i) => {
