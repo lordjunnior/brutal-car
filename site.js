@@ -81,8 +81,16 @@ collection.onchange=()=>choose(tracks.findIndex(t=>t.album===Number(collection.v
 song.onchange=()=>choose(Number(song.value))
 el('next').onclick=()=>skip(1)
 el('prev').onclick=()=>skip(-1)
-el('volume').oninput=()=>{metal.volume=el('volume').value/100}
-el('volume').oninput()
+const volume=el('volume')
+try{
+  const saved=localStorage.getItem('brutal-car:site:volume')
+  if(saved!==null)volume.value=saved
+}catch{}
+metal.volume=volume.value/100
+volume.oninput=()=>{
+  metal.volume=volume.value/100
+  try{localStorage.setItem('brutal-car:site:volume',volume.value)}catch{}
+}
 addEventListener('pagehide',stopRadio)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopRadio()})
 document.querySelectorAll('a[href="jogar/"]').forEach(link=>link.addEventListener('click',stopRadio))

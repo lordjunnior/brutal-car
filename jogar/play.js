@@ -31,7 +31,7 @@ window.brutalSave = {
 }
 // Decode the game's short clips once. The audio thread schedules each voice independently of rendering.
 const sounds=fetch('sounds.json?v=131').then(r=>r.json())
-let ctx,master,score,deck,serial=0,selected
+let ctx,master,score,musicBus,effectsBus,voiceBus,deck,serial=0,selected
 const clips=new Map(),live=new Map()
 function gain(parent,value){
   const g=ctx.createGain()
@@ -54,7 +54,10 @@ async function initAudio(){
   limiter.knee.value=6
   limiter.connect(ctx.destination)
   master=gain(limiter,1)
-  score=gain(master,.39)
+  musicBus=gain(master,1)
+  effectsBus=gain(master,1)
+  voiceBus=gain(master,1)
+  score=gain(musicBus,.39)
   await Promise.all(Object.entries(await sounds).map(async ([name,data])=>{
     const bytes=Uint8Array.from(atob(data),c=>c.charCodeAt(0))
     clips.set(name,await ctx.decodeAudioData(bytes.buffer))
@@ -76,7 +79,7 @@ function cue(name,key,db,pitch=1){
   source.loop=key==='engine'||key==='skid'
   source.playbackRate.value=pitch
   const volume=10**(db/20)
-  const g=gain(master,0)
+  const g=gain(key==='voice'?voiceBus:key==='stinger'?musicBus:effectsBus,0)
   source.connect(g)
   ease(g.gain,volume,.006)
   live.set(key,{source,gain:g,volume,pitch})
@@ -111,6 +114,13 @@ function retire(p){
 window.brutalMusic={
   finished:false,
   cue,freeze,
+  held:false,
+  stopSpecial(){stopCue('stinger')},
+  mix(music,effects,voices){
+    ease(musicBus.gain,music/100)
+    ease(effectsBus.gain,effects/100)
+    ease(voiceBus.gain,voices/100)
+  },
   drive(rate,sliding){
     const motor=live.get('engine')
     if(motor && Math.abs(motor.pitch-rate)>.006){
@@ -142,12 +152,12 @@ window.brutalMusic={
       deck=next.audio
       ease(next.g.gain,1,seconds)
     }
-    next.audio.play().catch(e=>{if(token===serial && e.name!=='AbortError')console.error('Rádio',e.name)})
+    if(!this.held)next.audio.play().catch(e=>{if(token===serial && e.name!=='AbortError')console.error('Rádio',e.name)})
   },
   pause(value){
+    this.held=value
     if(value)players.forEach(p=>p.audio.pause())
     else if(selected && !selected.ended && selected.paused)selected.play().catch(()=>{})
-    freeze(value)
   },
   mute(value){ease(master.gain,value?0:1)},
   duck(value){ease(score.gain,value ? .155 : .39,value ? .06 : .25)}
@@ -160,7 +170,7 @@ document.addEventListener('visibilitychange',()=>{
 addEventListener('pagehide',()=>players.forEach(p=>p.audio.pause()))
 const loaded = new Map()
 async function loadBrutal(file) {
-  const response = await fetch(file + '.bin?v=m141')
+  const response = await fetch(file + '.bin?v=m142')
   if (!response.ok) throw Error('Download indisponível: ' + file)
   const total = Number(response.headers.get('content-length'))
   let count = 0
