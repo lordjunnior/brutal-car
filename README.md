@@ -4,7 +4,7 @@
 
 **Três voltas, seis pilotos, um vencedor.** Chegue primeiro ou tire todos os rivais da pista.
 
-[**Baixar para Windows 1.3.3 x64**](https://github.com/lordjunnior/brutal-car/releases/download/v1.3.0/BRUTAL-CAR-Windows.exe) · [**Baixar para Android 1.3.3 (APK de teste, 117 MB)**](https://github.com/lordjunnior/brutal-car/releases/download/v1.3.0/BRUTAL-CAR-Android.apk) · [**Visitar a página do jogo**](https://lordjunnior.github.io/brutal-car/)
+[**Baixar para Windows 1.4.0 x64**](https://github.com/lordjunnior/brutal-car/releases/download/v1.3.0/BRUTAL-CAR-Windows.exe) · [**Baixar para Android 1.4.0 (APK de teste, 117 MB)**](https://github.com/lordjunnior/brutal-car/releases/download/v1.3.0/BRUTAL-CAR-Android.apk) · [**Visitar a página do jogo**](https://lordjunnior.github.io/brutal-car/)
 
 ## Assista à corrida
 
@@ -39,6 +39,8 @@
 Segure o raio para usar o turbo. Com dois mísseis, toque em 2X para acionar o Afterburner. Com a Fúria cheia, toque na chama para usar o especial, segure para usar o turbo ou deslize para cima para acionar o Afterburner. No teclado, pressione W ou a seta para cima três vezes em meio segundo para acionar o Afterburner.
 
 A sucata e as melhorias ficam salvas neste navegador. Limpar os dados do site ou encerrar uma sessão privada pode apagar o progresso.
+
+Os seis veículos mostram cinco estágios de dano. Lanternas e para-choques se soltam, a fumaça escurece e as chamas aparecem com 32% de blindagem ou menos. Pegue um reparo para recuperar a lataria.
 
 No menu ou na pausa, use **Gráficos** para alternar entre Baixa, Média e Alta. Ative **FPS** para acompanhar a taxa de quadros na corrida e no treino. As duas preferências ficam salvas no dispositivo.
 
