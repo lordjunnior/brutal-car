@@ -30,7 +30,7 @@ window.brutalSave = {
   }
 }
 // Decode the game's short clips once. The audio thread schedules each voice independently of rendering.
-const sounds=fetch('sounds.json?v=131').then(r=>r.json())
+const sounds=fetch('sounds.json?v=1.4.3').then(r=>r.json())
 let ctx,master,score,musicBus,effectsBus,voiceBus,deck,serial=0,selected
 const clips=new Map(),live=new Map()
 function gain(parent,value){
@@ -170,7 +170,7 @@ document.addEventListener('visibilitychange',()=>{
 addEventListener('pagehide',()=>players.forEach(p=>p.audio.pause()))
 const loaded = new Map()
 async function loadBrutal(file) {
-  const response = await fetch(file + '.bin?v=m142')
+  const response = await fetch(file + '.bin?v=1.4.3')
   if (!response.ok) throw Error('Download indisponível: ' + file)
   const total = Number(response.headers.get('content-length'))
   let count = 0

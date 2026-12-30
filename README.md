@@ -4,7 +4,7 @@
 
 **Três voltas, seis pilotos, um vencedor.** Chegue primeiro ou tire todos os rivais da pista.
 
-[**Baixar para Windows 1.4.2 x64**](https://github.com/lordjunnior/brutal-car/releases/download/v1.4.2/BRUTAL-CAR-Windows.exe) · [**Baixar para Android 1.4.2 (APK de teste, 124 MB)**](https://github.com/lordjunnior/brutal-car/releases/download/v1.4.2/BRUTAL-CAR-Android.apk) · [**Visitar a página do jogo**](https://lordjunnior.github.io/brutal-car/)
+[**Baixar para Windows 1.4.3 x64**](https://github.com/lordjunnior/brutal-car/releases/download/v1.4.3/BRUTAL-CAR-Windows.exe) · [**Baixar para Android 1.4.3 (APK de teste, 124 MB)**](https://github.com/lordjunnior/brutal-car/releases/download/v1.4.3/BRUTAL-CAR-Android.apk) · [**Visitar a página do jogo**](https://lordjunnior.github.io/brutal-car/)
 
 ## Assista à corrida
 
