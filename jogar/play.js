@@ -10,7 +10,13 @@ portrait.addEventListener('change',()=>{
   if(portrait.matches && splash.hidden)window.dispatchEvent(new Event('blur'))
 })
 const saveKey = 'brutal-car:1:'
+let renderWidth=navigator.maxTouchPoints?1080:1920
 window.brutalSave = {
+  setWidth(width) {
+    if(renderWidth===width)return
+    renderWidth=width
+    requestAnimationFrame(fit)
+  },
   read(key) {
     try { return localStorage.getItem(saveKey + key) || '' } catch { return '' }
   },
@@ -154,7 +160,7 @@ document.addEventListener('visibilitychange',()=>{
 addEventListener('pagehide',()=>players.forEach(p=>p.audio.pause()))
 const loaded = new Map()
 async function loadBrutal(file) {
-  const response = await fetch(file + '.bin?v=m131b')
+  const response = await fetch(file + '.bin?v=m133')
   if (!response.ok) throw Error('Download indisponível: ' + file)
   const total = Number(response.headers.get('content-length'))
   let count = 0
@@ -171,7 +177,7 @@ async function loadBrutal(file) {
   return new Response(body, {headers:{'Content-Type':file.endsWith('wasm')?'application/wasm':'application/octet-stream'}})
 }
 function fit() {
-  const scale = Math.min(devicePixelRatio,(navigator.maxTouchPoints?1080:1920)/canvas.clientWidth,1080/canvas.clientHeight)
+  const scale = Math.min(devicePixelRatio,renderWidth/canvas.clientWidth,1080/canvas.clientHeight)
   canvas.width = Math.round(canvas.clientWidth*scale)
   canvas.height = Math.round(canvas.clientHeight*scale)
 }
