@@ -4,7 +4,7 @@
 
 **Três voltas, seis pilotos, um vencedor.** Chegue primeiro ou tire todos os rivais da pista.
 
-[**Baixar para Windows 1.4.0 x64**](https://github.com/lordjunnior/brutal-car/releases/download/v1.3.0/BRUTAL-CAR-Windows.exe) · [**Baixar para Android 1.4.0 (APK de teste, 117 MB)**](https://github.com/lordjunnior/brutal-car/releases/download/v1.3.0/BRUTAL-CAR-Android.apk) · [**Visitar a página do jogo**](https://lordjunnior.github.io/brutal-car/)
+[**Baixar para Windows 1.4.1 x64**](https://github.com/lordjunnior/brutal-car/releases/download/v1.3.0/BRUTAL-CAR-Windows.exe) · [**Baixar para Android 1.4.1 (APK de teste, 124 MB)**](https://github.com/lordjunnior/brutal-car/releases/download/v1.3.0/BRUTAL-CAR-Android.apk) · [**Visitar a página do jogo**](https://lordjunnior.github.io/brutal-car/)
 
 ## Assista à corrida
 
@@ -44,9 +44,13 @@ Os seis veículos mostram cinco estágios de dano. Lanternas e para-choques se s
 
 No menu ou na pausa, use **Gráficos** para alternar entre Baixa, Média e Alta. Ative **FPS** para acompanhar a taxa de quadros na corrida e no treino. As duas preferências ficam salvas no dispositivo.
 
-Baixe o executável de 174 MB e abra no Windows x64 com suporte a Vulkan. O jogo funciona offline, com um jogador e cinco rivais controlados pelo computador.
+Baixe o executável de 181 MB e abra no Windows x64 com suporte a Vulkan. O jogo funciona offline, com um jogador e cinco rivais controlados pelo computador.
 
-Na página, aperte Play na Rádio Brutal e escolha entre 19 trilhas e 14 temas dos seis pilotos. No jogo, **T** abre a rádio, **M** avança na corrida e **V** alterna o som. Escolha entre o modo dinâmico e travar uma faixa. Use **Tab** no treino para trocar de carro.
+## Rádio Brutal
+
+![Rádio Brutal com as 33 faixas por categoria e piloto](radio-brutal.jpg)
+
+Na página, aperte Play na Rádio Brutal e escolha entre 19 trilhas e 14 temas dos seis pilotos. No jogo, as mesmas 33 faixas estão separadas em cinco categorias e seis pilotos. **T** abre a rádio, **M** avança na corrida e **V** alterna o som. Escolha entre o modo dinâmico e travar uma faixa. Use **Tab** no treino para trocar de carro.
 
 - **WASD ou setas** para dirigir, **C** para derrapar e **F** para turbo.
 - **Espaço** para atirar e **Z** para usar a arma da caixa.

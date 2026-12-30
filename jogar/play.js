@@ -160,7 +160,7 @@ document.addEventListener('visibilitychange',()=>{
 addEventListener('pagehide',()=>players.forEach(p=>p.audio.pause()))
 const loaded = new Map()
 async function loadBrutal(file) {
-  const response = await fetch(file + '.bin?v=m140')
+  const response = await fetch(file + '.bin?v=m141')
   if (!response.ok) throw Error('Download indisponível: ' + file)
   const total = Number(response.headers.get('content-length'))
   let count = 0
