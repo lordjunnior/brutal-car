@@ -1,28 +1,34 @@
-const $=q=>document.querySelector(q), form=$('form'),[email,code]=form.querySelectorAll('input'),[from,to]=document.querySelectorAll('[type=date]'), period=$('select')
+const $=q=>document.querySelector(q), form=$('form'),[email]=form.querySelectorAll('input'),[from,to]=document.querySelectorAll('[type=date]'), period=$('select')
 const statusLine=$('#status')
 let token='',seq=0
 async function post(path,data){
  const headers={apikey:BC.key,'Content-Type':'application/json'}
  if(token)headers.Authorization='Bearer '+token
  const r=await fetch(BC.url+path,{method:'POST',headers,body:JSON.stringify(data)})
- if(!r.ok)throw Error('Acesso negado ou sessão expirada. Confira o e-mail e o código.')
- return r.json()
+ if(!r.ok)throw Error(r.status===429?'Aguarde antes de solicitar outro link.':'Acesso negado ou link expirado. Solicite um novo link.')
+ return r.status===204?null:r.json()
 }
 form.onsubmit=async e=>{
  e.preventDefault()
+ const button=form.querySelector('button')
+ button.disabled=true
  try{
- if(code.hidden){
- await post('/auth/v1/otp',{email:email.value,create_user:true})
- email.readOnly=true;code.hidden=false;code.required=true;code.focus();$('form button').textContent='Entrar'
- statusLine.textContent='Digite o código ou, sem abrir o link recebido, copie e cole o endereço dele aqui.'
- }else{
- let data={email:email.value,token:code.value.trim(),type:'email'}
- if(code.value.startsWith('https://'))data={token_hash:new URL(code.value).searchParams.get('token'),type:'email'}
- token=(await post('/auth/v1/verify',data)).access_token
- code.value=''
- await refresh()
- }
- }catch(err){token='';statusLine.textContent=err.message}
+  const dest='https://lordjunnior.github.io/brutal-car/painel.html'
+  await post('/auth/v1/otp?redirect_to='+encodeURIComponent(dest),{email:email.value.trim(),create_user:true})
+  statusLine.textContent='Abra seu e-mail e clique no link para entrar diretamente no painel.'
+ }catch(err){statusLine.textContent=err.message}
+ finally{button.disabled=false}
+}
+async function enter(){
+ const params=new URLSearchParams(location.hash.slice(1))
+ if(!location.hash)return
+ history.replaceState(null,'',location.pathname)
+ token=params.get('access_token')
+ if(!token){statusLine.textContent='Link inválido ou expirado. Solicite um novo link.';return}
+ form.hidden=true
+ statusLine.textContent='Validando acesso…'
+ try{await refresh()}
+ catch(err){token='';form.hidden=false;statusLine.textContent=err.message}
 }
 function add(parent,tag,value=''){let el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
 function draw({days,ranks,...stats}){
@@ -67,3 +73,4 @@ period.onchange=$('#reload').onclick=update
 from.onchange=to.onchange=()=>period.value='0'
 setInterval(()=>{if(!document.hidden)update()},30000)
 range()
+enter()
